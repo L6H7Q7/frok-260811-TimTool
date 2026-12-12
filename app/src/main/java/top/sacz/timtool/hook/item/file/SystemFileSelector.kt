@@ -6,8 +6,8 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.util.Log
 import com.kongzue.dialogx.dialogs.MessageMenu
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedBridge
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XposedBridge
 import top.sacz.timtool.hook.base.BaseSwitchFunctionHookItem
 import top.sacz.timtool.hook.core.annotation.HookItem
 import top.sacz.timtool.ui.activity.ChooseAgentActivity

@@ -32,3 +32,5 @@ include(":app")
 include(":annotation-scanner")
 project(":annotation-scanner").projectDir = file("./libs/annotation-scanner")
 
+include(":libs:xposed-compatible")
+

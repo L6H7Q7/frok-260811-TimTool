@@ -145,6 +145,6 @@ dependencies {
     // 注解处理器
     ksp(project(":annotation-scanner"))
 
-    // Xposed Api
-    compileOnly(libs.xposed.api)
+    // Xposed 兼容层（legacy / libxposed API 101）
+    implementation(project(":libs:xposed-compatible"))
 }

@@ -11,7 +11,7 @@ import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import de.robv.android.xposed.XposedBridge
+import top.sacz.compatible.loader.xpcompat.XposedBridge
 import top.sacz.timtool.R
 import top.sacz.timtool.net.UpdateService
 import top.sacz.timtool.ui.dialog.SettingDialog

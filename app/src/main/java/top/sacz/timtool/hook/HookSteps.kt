@@ -4,9 +4,7 @@ import android.app.Application
 import android.content.Context
 import com.kongzue.dialogx.DialogX
 import com.kongzue.dialogxmaterialyou.style.MaterialYouStyle
-import de.robv.android.xposed.IXposedHookZygoteInit
-import de.robv.android.xposed.XposedBridge
-import de.robv.android.xposed.callbacks.XC_LoadPackage
+import top.sacz.compatible.loader.xpcompat.XposedBridge
 import top.sacz.timtool.hook.core.HookItemLoader
 import top.sacz.timtool.hook.core.HookItemMethodFindProcessor
 import top.sacz.timtool.hook.util.PathTool
@@ -16,14 +14,14 @@ import top.sacz.xphelper.XpHelper
 
 class HookSteps {
 
-    fun initHandleLoadPackage(loadPackageParam: XC_LoadPackage.LoadPackageParam) {
-        HookEnv.setProcessName(loadPackageParam.processName)
-        HookEnv.setCurrentHostAppPackageName(loadPackageParam.packageName)
+    fun initHandleLoadPackage(packageName: String, processName: String) {
+        HookEnv.setProcessName(processName)
+        HookEnv.setCurrentHostAppPackageName(packageName)
     }
 
-    fun initZygote(startupParam: IXposedHookZygoteInit.StartupParam) {
-        XpHelper.setModuleApkPath(startupParam.modulePath)
-        HookEnv.setModuleApkPath(startupParam.modulePath)
+    fun initZygote(modulePath: String) {
+        XpHelper.setModuleApkPath(modulePath)
+        HookEnv.setModuleApkPath(modulePath)
     }
 
     fun initContext(application: Application) {

@@ -5,8 +5,8 @@ import android.content.Intent
 import androidx.core.net.toUri
 import com.kongzue.dialogx.dialogs.MessageDialog
 import com.kongzue.dialogx.dialogs.PopTip
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedHelpers
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XposedHelpers
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers

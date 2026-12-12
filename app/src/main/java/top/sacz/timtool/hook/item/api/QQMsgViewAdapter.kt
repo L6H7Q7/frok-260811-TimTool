@@ -3,7 +3,7 @@ package top.sacz.timtool.hook.item.api
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
-import de.robv.android.xposed.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
 import top.sacz.timtool.BuildConfig
 import top.sacz.timtool.hook.TimVersion
 import top.sacz.timtool.hook.base.BaseHookItem

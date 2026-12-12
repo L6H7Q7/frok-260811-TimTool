@@ -18,8 +18,8 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XposedBridge;
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook;
+import top.sacz.compatible.loader.xpcompat.XposedBridge;
 
 /**
  * XPosed Hook Java分析方法 对象等

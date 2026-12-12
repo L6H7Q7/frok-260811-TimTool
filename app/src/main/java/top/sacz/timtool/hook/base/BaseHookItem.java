@@ -4,8 +4,8 @@ import androidx.annotation.NonNull;
 
 import java.lang.reflect.Member;
 
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XposedBridge;
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook;
+import top.sacz.compatible.loader.xpcompat.XposedBridge;
 import top.sacz.timtool.hook.HookEnv;
 import top.sacz.timtool.hook.core.factory.ExceptionFactory;
 

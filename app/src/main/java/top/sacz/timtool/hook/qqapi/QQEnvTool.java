@@ -1,6 +1,6 @@
 package top.sacz.timtool.hook.qqapi;
 
-import de.robv.android.xposed.XposedHelpers;
+import top.sacz.compatible.loader.xpcompat.XposedHelpers;
 import top.sacz.xphelper.reflect.ClassUtils;
 import top.sacz.xphelper.reflect.MethodUtils;
 
