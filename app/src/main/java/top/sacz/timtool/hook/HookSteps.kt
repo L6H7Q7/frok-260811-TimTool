@@ -22,7 +22,7 @@ class HookSteps {
     }
 
     fun initZygote(startupParam: IXposedHookZygoteInit.StartupParam) {
-        XpHelper.initZygote(startupParam)
+        XpHelper.setModuleApkPath(startupParam.modulePath)
         HookEnv.setModuleApkPath(startupParam.modulePath)
     }
 

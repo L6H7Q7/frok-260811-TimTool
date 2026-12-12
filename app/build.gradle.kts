@@ -1,16 +1,21 @@
+import com.android.build.api.dsl.ApplicationExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import top.sacz.buildplugin.BuildVersionConfig
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.compose)
 }
 
-android {
+extensions.configure<ApplicationExtension> {
     namespace = BuildVersionConfig.applicationId
-    compileSdk = BuildVersionConfig.compileSdk
+    compileSdk {
+        version = release(BuildVersionConfig.compileSdk) {
+            minorApiLevel = BuildVersionConfig.compileSdkMinor
+        }
+    }
 
     defaultConfig {
         applicationId = BuildVersionConfig.applicationId
@@ -61,16 +66,20 @@ android {
         sourceCompatibility = BuildVersionConfig.javaVersion
         targetCompatibility = BuildVersionConfig.javaVersion
     }
-    kotlin {
-        jvmToolchain(BuildVersionConfig.kotlin.toInt())
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
 androidComponents {
     onVariants { variant ->
-        variant.outputs.forEach {
-            val output = it as? com.android.build.api.variant.impl.VariantOutputImpl ?: return@forEach
-            output.outputFileName.set("Tim小助手_${output.versionName.get()}-${variant.buildType}.apk")
+        variant.outputs.forEach { output ->
+            output.outputFileName.set(
+                output.versionName.map { "Tim小助手_$it-${variant.buildType}.apk" }
+            )
         }
     }
 }
@@ -93,7 +102,6 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     // MiuiX
     implementation(libs.miuix.android)
-    implementation(libs.miuix.icons.android)
     implementation(libs.miuix.preference.android)
 
     // FastJson
