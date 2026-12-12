@@ -3,6 +3,7 @@ package top.sacz.timtool.ui.coui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +30,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.itos.coui.layout.CouiPageColors
 import com.itos.coui.layout.CouiPageDefaults
 import com.itos.coui.layout.Divider
 import com.itos.coui.layout.Group
@@ -51,6 +53,50 @@ import kotlin.math.roundToInt
 private val CouiErrorColor = Color(0xFFD93025)
 
 @Composable
+private fun SliderSetting(
+    title: String,
+    valueText: String,
+    value: Float,
+    valueRange: ClosedFloatingPointRange<Float>,
+    steps: Int,
+    onValueChange: (Float) -> Unit,
+    onValueChangeFinished: () -> Unit,
+    colors: CouiPageColors
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = title,
+                kind = CouiTextKind.ItemTitle,
+                color = colors.title,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = valueText,
+                kind = CouiTextKind.ItemValue,
+                color = colors.summary
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Slider(
+            modifier = Modifier.fillMaxWidth(),
+            value = value,
+            onValueChange = onValueChange,
+            onValueChangeFinished = onValueChangeFinished,
+            valueRange = valueRange,
+            steps = steps
+        )
+    }
+}
+
+@Composable
 internal fun MessageRereadingSettings() {
     val colors = CouiPageDefaults.themeColors()
     var size by remember { mutableFloatStateOf(MessageRereadingConfig.getSize()) }
@@ -61,30 +107,16 @@ internal fun MessageRereadingSettings() {
     }
 
     Group(title = "复读设置", colors = colors) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.repeat_icon_size),
-                kind = CouiTextKind.ItemTitle,
-                color = colors.title
-            )
-            Spacer(Modifier.height(4.dp))
-            Slider(
-                value = size,
-                onValueChange = { size = it },
-                onValueChangeFinished = { MessageRereadingConfig.setSize(size) },
-                valueRange = 1f..100f,
-                steps = 98
-            )
-            Text(
-                text = "${size.roundToInt()} dp",
-                kind = CouiTextKind.ItemSummary,
-                color = colors.summary
-            )
-        }
+        SliderSetting(
+            title = stringResource(R.string.repeat_icon_size),
+            valueText = "${size.roundToInt()} dp",
+            value = size,
+            valueRange = 1f..100f,
+            steps = 98,
+            onValueChange = { size = it },
+            onValueChangeFinished = { MessageRereadingConfig.setSize(size) },
+            colors = colors
+        )
         Divider()
         Item(
             title = {
@@ -165,29 +197,16 @@ internal fun ShowMessageTimeSettings(item: ShowMessageTime) {
             }
         }
         Divider()
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.time_size),
-                kind = CouiTextKind.ItemTitle,
-                color = colors.title
-            )
-            Slider(
-                value = size.toFloat(),
-                onValueChange = { size = it.roundToInt() },
-                onValueChangeFinished = { item.size = size },
-                valueRange = 1f..48f,
-                steps = 46
-            )
-            Text(
-                text = "${size}dp",
-                kind = CouiTextKind.ItemSummary,
-                color = colors.summary
-            )
-        }
+        SliderSetting(
+            title = stringResource(R.string.time_size),
+            valueText = "${size}dp",
+            value = size.toFloat(),
+            valueRange = 1f..48f,
+            steps = 46,
+            onValueChange = { size = it.roundToInt() },
+            onValueChangeFinished = { item.size = size },
+            colors = colors
+        )
     }
 }
 
@@ -243,19 +262,17 @@ internal fun MessageBubblesRoundedSettings(item: MessageBubblesRounded) {
                     )
                 }
             }
-            Text(
-                text = "圆角 ${radii}dp",
-                kind = CouiTextKind.ItemSummary,
-                color = colors.summary
-            )
-            Slider(
-                value = radii.toFloat(),
-                onValueChange = { radii = it.roundToInt() },
-                onValueChangeFinished = { item.uiSetRadii(radii) },
-                valueRange = 0f..50f,
-                steps = 49
-            )
         }
+        SliderSetting(
+            title = "圆角",
+            valueText = "${radii}dp",
+            value = radii.toFloat(),
+            valueRange = 0f..50f,
+            steps = 49,
+            onValueChange = { radii = it.roundToInt() },
+            onValueChangeFinished = { item.uiSetRadii(radii) },
+            colors = colors
+        )
     }
 
     Group(title = "颜色", colors = colors) {

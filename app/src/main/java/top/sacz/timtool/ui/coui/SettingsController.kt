@@ -13,7 +13,8 @@ internal sealed interface SettingsPage {
     data class FeaturePage(
         val parentTitle: String,
         val category: Category,
-        val item: ItemUI
+        val item: ItemUI,
+        val returnToRoot: Boolean = false
     ) : SettingsPage
 }
 
@@ -24,14 +25,22 @@ internal class SettingsController {
     var forward by mutableStateOf(true)
         private set
 
+    /** 搜索框内容提升到 Controller，进出功能页后仍能保留搜索结果。 */
+    var searchQuery by mutableStateOf("")
+
     fun openCategory(parentTitle: String, category: Category) {
         forward = true
         page = SettingsPage.CategoryPage(parentTitle, category)
     }
 
-    fun openFeature(parentTitle: String, category: Category, item: ItemUI) {
+    fun openFeature(
+        parentTitle: String,
+        category: Category,
+        item: ItemUI,
+        returnToRoot: Boolean = false
+    ) {
         forward = true
-        page = SettingsPage.FeaturePage(parentTitle, category, item)
+        page = SettingsPage.FeaturePage(parentTitle, category, item, returnToRoot)
     }
 
     fun openUpdateLog() {
@@ -52,7 +61,11 @@ internal class SettingsController {
             }
             is SettingsPage.FeaturePage -> {
                 forward = false
-                page = SettingsPage.CategoryPage(current.parentTitle, current.category)
+                page = if (current.returnToRoot) {
+                    SettingsPage.Root
+                } else {
+                    SettingsPage.CategoryPage(current.parentTitle, current.category)
+                }
                 false
             }
             is SettingsPage.CategoryPage -> {

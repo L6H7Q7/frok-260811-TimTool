@@ -19,6 +19,7 @@ import top.sacz.timtool.R;
 import top.sacz.timtool.hook.base.BaseHookItem;
 import top.sacz.timtool.hook.core.annotation.HookItem;
 import top.sacz.timtool.hook.util.LogUtils;
+import top.sacz.timtool.ui.SettingsUiConfig;
 import top.sacz.timtool.ui.coui.CouiSettingsEntry;
 import top.sacz.timtool.ui.dialog.SettingDialog;
 import top.sacz.xphelper.XpHelper;
@@ -165,7 +166,13 @@ public class QQSettingInject extends BaseHookItem {
             }
             if (isEnterModuleActivity) {
                 XpHelper.injectResourcesToContext(qSettingActivity);
-                if (Build.VERSION.SDK_INT >= 31) {
+                boolean useNewSettingsUi = false;
+                try {
+                    useNewSettingsUi = SettingsUiConfig.isNewUiEnabled();
+                } catch (Throwable ignored) {
+                    // 配置读取失败时保持默认旧版设置页
+                }
+                if (Build.VERSION.SDK_INT >= 31 && useNewSettingsUi) {
                     CouiSettingsEntry.show(qSettingActivity);
                 } else {
                     new SettingDialog().show(qSettingActivity);

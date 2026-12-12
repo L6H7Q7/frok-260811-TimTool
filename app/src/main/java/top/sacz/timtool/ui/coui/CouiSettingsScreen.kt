@@ -30,6 +30,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +57,7 @@ import com.itos.coui.shape.CouiShape
 import com.itos.coui.switch.Switch
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text
+import com.itos.coui.textfield.TextField
 import com.itos.coui.theme.CouiTheme
 import com.itos.coui.topappbar.TopAppBar
 import top.sacz.timtool.BuildConfig
@@ -64,11 +67,14 @@ import top.sacz.timtool.hook.core.HookItemLoader
 import top.sacz.timtool.hook.item.chat.MessageBubblesRounded
 import top.sacz.timtool.hook.item.chat.MessageRereading
 import top.sacz.timtool.hook.item.chat.ShowMessageTime
+import top.sacz.timtool.hook.util.ToastTool
 import top.sacz.timtool.net.HttpClient
 import top.sacz.timtool.net.entity.UpdateInfo
+import top.sacz.timtool.ui.SettingsUiConfig
 import top.sacz.timtool.ui.adapter.SettingUIItemManger
 import top.sacz.timtool.ui.bean.Category
 import top.sacz.timtool.ui.bean.ItemUI
+import top.sacz.timtool.ui.bean.ParentCategory
 import top.sacz.timtool.util.TimeUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -110,6 +116,25 @@ private fun RootSettingsPage(controller: SettingsController, onDismiss: () -> Un
     val context = LocalContext.current
     val colors = CouiPageDefaults.themeColors()
     val groups = remember { SettingUIItemManger().parseHookItemAsUI() }
+    val query = controller.searchQuery
+    val searchResults = remember(query, groups) {
+        if (query.isBlank()) {
+            emptyList()
+        } else {
+            groups.flatMap { parent ->
+                parent.categoryList.flatMap { category ->
+                    category.items
+                        .filter { item ->
+                            item.title.contains(query, ignoreCase = true) ||
+                                    item.desc?.contains(query, ignoreCase = true) == true ||
+                                    category.title.contains(query, ignoreCase = true) ||
+                                    parent.parentTitle.contains(query, ignoreCase = true)
+                        }
+                        .map { SearchResult(parent, category, it) }
+                }
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -147,8 +172,45 @@ private fun RootSettingsPage(controller: SettingsController, onDismiss: () -> Un
             modifier = Modifier.fillMaxSize().consumeWindowInsets(padding),
             contentPadding = padding
         ) {
-            groups.forEach { parent ->
-                item(key = "coui-group-${parent.parentTitle}") {
+            item {
+                Group(colors = colors) {
+                    val clearTrailing: (@Composable () -> Unit)? = if (query.isNotEmpty()) {
+                        {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(R.string.settings_search_clear),
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(CouiShape(10.dp, 2f))
+                                    .clickable { controller.searchQuery = "" },
+                                tint = CouiTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else {
+                        null
+                    }
+                    TextField(
+                        value = query,
+                        onValueChange = { controller.searchQuery = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        placeholder = stringResource(R.string.settings_search_hint),
+                        leading = {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = CouiTheme.colorScheme.onSurfaceVariant
+                            )
+                        },
+                        trailing = clearTrailing
+                    )
+                }
+            }
+            if (query.isBlank()) {
+                groups.forEach { parent ->
+                    item(key = "coui-group-${parent.parentTitle}") {
                     Group(title = parent.parentTitle, colors = colors) {
                         parent.categoryList.forEachIndexed { index, category ->
                             CategoryRow(category, colors) {
@@ -157,6 +219,47 @@ private fun RootSettingsPage(controller: SettingsController, onDismiss: () -> Un
                             if (index != parent.categoryList.lastIndex) Divider()
                         }
                     }
+                }
+            }
+            item {
+                Group(title = "设置界面", colors = colors) {
+                    var newUiEnabled by remember {
+                        mutableStateOf(
+                            runCatching { SettingsUiConfig.isNewUiEnabled() }
+                                .getOrDefault(false)
+                        )
+                    }
+                    Item(
+                        title = {
+                            Text(
+                                text = stringResource(R.string.settings_ui_new),
+                                kind = CouiTextKind.ItemTitle,
+                                color = colors.title
+                            )
+                        },
+                        summary = {
+                            Text(
+                                text = stringResource(R.string.settings_ui_new_note),
+                                kind = CouiTextKind.ItemSummary,
+                                color = colors.summary
+                            )
+                        },
+                        trailing = {
+                            Switch(
+                                checked = newUiEnabled,
+                                onCheckedChange = { enabled ->
+                                    newUiEnabled = enabled
+                                    runCatching { SettingsUiConfig.setNewUiEnabled(enabled) }
+                                    ToastTool.show(
+                                        context.getString(
+                                            if (enabled) R.string.settings_ui_new_enabled
+                                            else R.string.settings_ui_new_disabled
+                                        )
+                                    )
+                                }
+                            )
+                        }
+                    )
                 }
             }
             item {
@@ -177,6 +280,37 @@ private fun RootSettingsPage(controller: SettingsController, onDismiss: () -> Un
                         title = { Text(text = "GitHub", kind = CouiTextKind.ItemTitle, color = colors.title) },
                         onClick = { openUrl(context, "https://github.com/suzhelan/TimTool") }
                     )
+                }
+            }
+            } else if (searchResults.isEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.settings_search_empty),
+                        kind = CouiTextKind.ItemSummary,
+                        color = colors.summary,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 32.dp, vertical = 24.dp)
+                    )
+                }
+            } else {
+                item {
+                    Group(title = stringResource(R.string.settings_search_results), colors = colors) {
+                        searchResults.forEachIndexed { index, result ->
+                            FeatureRow(
+                                controller = controller,
+                                page = SettingsPage.CategoryPage(
+                                    result.parent.parentTitle,
+                                    result.category
+                                ),
+                                itemUI = result.item,
+                                colors = colors,
+                                pathLabel = result.category.title,
+                                returnToRoot = true
+                            )
+                            if (index != searchResults.lastIndex) Divider()
+                        }
+                    }
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
@@ -305,12 +439,20 @@ private fun CategorySettingsPage(
     }
 }
 
+private data class SearchResult(
+    val parent: ParentCategory,
+    val category: Category,
+    val item: ItemUI
+)
+
 @Composable
 private fun FeatureRow(
     controller: SettingsController,
     page: SettingsPage.CategoryPage,
     itemUI: ItemUI,
-    colors: com.itos.coui.layout.CouiPageColors
+    colors: com.itos.coui.layout.CouiPageColors,
+    pathLabel: String? = null,
+    returnToRoot: Boolean = false
 ) {
     val hookItem = itemUI.switchFunctionHookItem
     var checked by remember(hookItem) { mutableStateOf(hookItem.isEnabled) }
@@ -318,13 +460,15 @@ private fun FeatureRow(
             hookItem is ShowMessageTime ||
             hookItem is MessageBubblesRounded
 
-    val summaryContent: (@Composable () -> Unit)? = if (itemUI.desc.isNullOrBlank()) {
-        null
-    } else {
-        { Text(text = itemUI.desc!!, kind = CouiTextKind.ItemSummary, color = colors.summary) }
+    val summaryText = listOfNotNull(pathLabel, itemUI.desc)
+        .filter { it.isNotBlank() }
+        .joinToString(" · ")
+        .ifBlank { null }
+    val summaryContent: (@Composable () -> Unit)? = summaryText?.let { text ->
+        { Text(text = text, kind = CouiTextKind.ItemSummary, color = colors.summary) }
     }
     val rowClick: (() -> Unit)? = if (hasSettings) {
-        { controller.openFeature(page.parentTitle, page.category, itemUI) }
+        { controller.openFeature(page.parentTitle, page.category, itemUI, returnToRoot) }
     } else {
         null
     }
@@ -337,6 +481,14 @@ private fun FeatureRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                if (hasSettings) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                        tint = CouiTheme.colorScheme.onSurface
+                    )
+                }
                 Switch(
                     checked = checked,
                     onCheckedChange = { enabled ->
@@ -346,14 +498,6 @@ private fun FeatureRow(
                         HookItemLoader().saveConfig()
                     }
                 )
-                if (hasSettings) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                        tint = CouiTheme.colorScheme.onSurface
-                    )
-                }
             }
         },
         onClick = rowClick
