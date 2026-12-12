@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- COUI 最低要求 API 31，低于 31 时设置页会回退到旧对话框 -->
+    <uses-sdk tools:overrideLibrary="com.itos.coui" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 

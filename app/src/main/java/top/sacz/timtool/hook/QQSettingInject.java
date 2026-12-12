@@ -1,6 +1,7 @@
 package top.sacz.timtool.hook;
 
 import android.content.Context;
+import android.os.Build;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -18,6 +19,7 @@ import top.sacz.timtool.R;
 import top.sacz.timtool.hook.base.BaseHookItem;
 import top.sacz.timtool.hook.core.annotation.HookItem;
 import top.sacz.timtool.hook.util.LogUtils;
+import top.sacz.timtool.ui.coui.CouiSettingsEntry;
 import top.sacz.timtool.ui.dialog.SettingDialog;
 import top.sacz.xphelper.XpHelper;
 import top.sacz.xphelper.reflect.ClassUtils;
@@ -163,7 +165,11 @@ public class QQSettingInject extends BaseHookItem {
             }
             if (isEnterModuleActivity) {
                 XpHelper.injectResourcesToContext(qSettingActivity);
-                new SettingDialog().show(qSettingActivity);
+                if (Build.VERSION.SDK_INT >= 31) {
+                    CouiSettingsEntry.show(qSettingActivity);
+                } else {
+                    new SettingDialog().show(qSettingActivity);
+                }
             }
             return null;
         }

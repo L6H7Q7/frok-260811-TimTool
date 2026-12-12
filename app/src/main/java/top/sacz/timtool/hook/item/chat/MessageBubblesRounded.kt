@@ -145,6 +145,19 @@ class MessageBubblesRounded : BaseSwitchFunctionHookItem() {
         }
     }
 
+    internal fun uiGetRadii(): Int = getRadiiDp()
+
+    internal fun uiSetRadii(radii: Int) = setRadiiDp(radii)
+
+    internal fun uiGetColor(tag: String): Int = GenerateBubbleDrawable().getConfigColor(tag)
+
+    internal fun uiSetColor(tag: String, colorHex: String): Boolean =
+        GenerateBubbleDrawable().setConfigColor(tag, colorHex)
+
+    internal fun uiResetConfig() {
+        getConfig().clearAll()
+    }
+
     override fun loadHook(loader: ClassLoader) {
 
         //生成背景的方法

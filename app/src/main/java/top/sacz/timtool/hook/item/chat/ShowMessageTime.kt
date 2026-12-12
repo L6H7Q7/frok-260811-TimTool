@@ -26,14 +26,14 @@ class ShowMessageTime : BaseSwitchFunctionHookItem() {
         return "点击可以设置一些参数"
     }
 
-    private var size: Int
+    internal var size: Int
         get() {
             return ConfigUtils("消息显示时间").getInt("size", 9)
         }
         set(value) {
             ConfigUtils("消息显示时间").put("size", value)
         }
-    private var format: String
+    internal var format: String
         get() {
             return ConfigUtils("消息显示时间").getString("format", "HH:mm:ss")
         }

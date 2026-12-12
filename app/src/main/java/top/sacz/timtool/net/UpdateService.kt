@@ -103,7 +103,9 @@ class UpdateService {
     }
 
     fun showUpdateDialog() {
-        val activity = ActivityTools.getTopActivity()
+        // 更新信息还没拉下来时不要弹窗，避免 first() 空列表崩溃
+        if (updateInfoList.isEmpty()) return
+        val activity = ActivityTools.getTopActivity() ?: return
 
         val dialog = MessageDialog.show(
             activity.getString(R.string.update_title) + getLastVersionName(),
@@ -127,14 +129,14 @@ class UpdateService {
     }
 
     private fun toUpdate(url: String) {
-        val activity = ActivityTools.getTopActivity()
+        val activity = ActivityTools.getTopActivity() ?: return
         val intent = Intent()
         intent.action = Intent.ACTION_VIEW
         intent.data = url.toUri()
         activity.startActivity(intent)
     }
 
-    fun getLastVersionName(): String = updateInfoList.first().versionName
+    fun getLastVersionName(): String = updateInfoList.firstOrNull()?.versionName ?: ""
 
     /**
      * 获取差距的更新日志
