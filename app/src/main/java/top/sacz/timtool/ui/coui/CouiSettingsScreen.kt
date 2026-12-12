@@ -9,9 +9,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -173,7 +175,13 @@ private fun RootSettingsPage(controller: SettingsController, onDismiss: () -> Un
             contentPadding = padding
         ) {
             item {
-                Group(colors = colors) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .clip(RoundedCornerShape(percent = 50))
+                        .background(colors.card)
+                ) {
                     val clearTrailing: (@Composable () -> Unit)? = if (query.isNotEmpty()) {
                         {
                             Icon(
@@ -192,9 +200,7 @@ private fun RootSettingsPage(controller: SettingsController, onDismiss: () -> Un
                     TextField(
                         value = query,
                         onValueChange = { controller.searchQuery = it },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         placeholder = stringResource(R.string.settings_search_hint),
                         leading = {
                             Icon(
