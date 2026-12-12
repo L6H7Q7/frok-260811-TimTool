@@ -1,5 +1,6 @@
 <resources>
     <string name="module_name">Tim小助手</string>
+    <string name="xposed_description">Tim模块 开源免费仅供学习 请勿进行商业行为</string>
 
 
     <string name="setting_message">模块版本:%s %s版本:%s</string>
@@ -26,6 +27,9 @@
 
     <string name="time_format">时间格式</string>
     <string name="time_size">大小(dp)</string>
+    <string name="time_colorful">炫彩效果</string>
+    <string name="time_color">自定义颜色</string>
+    <string name="time_color_hint">留空跟随默认，例如 #FF4081</string>
 
 
     <string name="me_daytime_bubble">自己-常规模式</string>

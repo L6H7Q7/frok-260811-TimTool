@@ -10,6 +10,7 @@
 
     <application
         android:name=".app.FixApplication"
+        android:description="@string/xposed_description"
         android:icon="@mipmap/ic_launcher_round"
         android:label="@string/module_name"
         android:roundIcon="@mipmap/ic_launcher_round"

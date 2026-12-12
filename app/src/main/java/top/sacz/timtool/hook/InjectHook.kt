@@ -6,6 +6,7 @@ import top.sacz.compatible.hook.LoadPackageParam
 import top.sacz.compatible.loader.xpcompat.XC_MethodHook
 import top.sacz.compatible.loader.xpcompat.XposedBridge
 import top.sacz.timtool.hook.common.CommonMethod
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 模块入口
@@ -16,6 +17,8 @@ private val QQ_PACKAGE = HookEnv.QQ_PACKAGE
 class InjectHook : HookModule {
 
     private val hookSteps = HookSteps()
+
+    private val started = AtomicBoolean(false)
 
     /**
      * legacy 入口的 Zygote 回调
@@ -29,6 +32,7 @@ class InjectHook : HookModule {
     }
 
     override fun onPackageLoaded(param: LoadPackageParam) {
+        if (!started.compareAndSet(false, true)) return
         // modern 入口没有 Zygote 回调，模块路径由加载参数提供
         hookSteps.initZygote(param.modulePath)
         hookSteps.initHandleLoadPackage(param.packageName, param.processName)

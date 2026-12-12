@@ -1,5 +1,11 @@
 package top.sacz.timtool.ui.coui
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,12 +48,14 @@ import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text
 import com.itos.coui.textfield.TextField
 import com.itos.coui.theme.CouiTheme
+import androidx.compose.material3.Text as MaterialText
 import top.sacz.timtool.R
 import top.sacz.timtool.hook.item.chat.MessageBubblesRounded
 import top.sacz.timtool.hook.item.chat.ShowMessageTime
 import top.sacz.timtool.hook.item.chat.rereading.MessageRereadingConfig
 import top.sacz.timtool.hook.util.ToastTool
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -149,19 +158,83 @@ internal fun MessageRereadingSettings() {
 @Composable
 internal fun ShowMessageTimeSettings(item: ShowMessageTime) {
     val colors = CouiPageDefaults.themeColors()
+    val dark = CouiTheme.isDark
     var format by remember { mutableStateOf(item.format) }
     var size by remember { mutableIntStateOf(item.size) }
+    var colorful by remember { mutableStateOf(item.colorful) }
+    var colorHex by remember { mutableStateOf(item.colorHex) }
     var formatValid by remember {
         mutableStateOf(runCatching { SimpleDateFormat(item.format, Locale.CHINA) }.isSuccess)
     }
+    var colorValid by remember {
+        mutableStateOf(
+            colorHex.isBlank() ||
+                    runCatching { android.graphics.Color.parseColor(colorHex) }.isSuccess
+        )
+    }
     val latestFormat by rememberUpdatedState(format)
     val latestSize by rememberUpdatedState(size)
+    val latestColorful by rememberUpdatedState(colorful)
+    val latestColorHex by rememberUpdatedState(colorHex)
     DisposableEffect(Unit) {
         onDispose {
             if (runCatching { SimpleDateFormat(latestFormat, Locale.CHINA) }.isSuccess) {
                 item.format = latestFormat
             }
             item.size = latestSize
+            item.colorful = latestColorful
+            if (latestColorHex.isBlank() ||
+                runCatching { android.graphics.Color.parseColor(latestColorHex) }.isSuccess
+            ) {
+                item.colorHex = latestColorHex.trim()
+            }
+        }
+    }
+
+    val previewTime = remember(format, formatValid) {
+        val pattern = if (formatValid) format else "HH:mm:ss"
+        runCatching { SimpleDateFormat(pattern, Locale.CHINA).format(Date()) }
+            .getOrDefault("12:34:56")
+    }
+    val infiniteTransition = rememberInfiniteTransition(label = "timeColorPreview")
+    val hue by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(3000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "timeColorHue"
+    )
+    val previewColor = when {
+        colorful -> Color(
+            android.graphics.Color.HSVToColor(
+                floatArrayOf(
+                    hue,
+                    if (dark) 0.85f else 1f,
+                    if (dark) 1f else 0.75f
+                )
+            )
+        )
+        colorValid && colorHex.isNotBlank() -> runCatching {
+            Color(android.graphics.Color.parseColor(colorHex))
+        }.getOrDefault(colors.title)
+        else -> colors.title
+    }
+
+    Group(title = "效果预览", colors = colors) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            MaterialText(
+                text = previewTime,
+                color = previewColor,
+                fontSize = size.sp,
+                fontWeight = FontWeight.Medium
+            )
         }
     }
 
@@ -207,6 +280,82 @@ internal fun ShowMessageTimeSettings(item: ShowMessageTime) {
             onValueChangeFinished = { item.size = size },
             colors = colors
         )
+    }
+
+    Group(title = "颜色", colors = colors) {
+        Item(
+            title = {
+                Text(
+                    text = stringResource(R.string.time_colorful),
+                    kind = CouiTextKind.ItemTitle,
+                    color = colors.title
+                )
+            },
+            summary = {
+                Text(
+                    text = "颜色随时间循环变化",
+                    kind = CouiTextKind.ItemSummary,
+                    color = colors.summary
+                )
+            },
+            trailing = {
+                Switch(
+                    checked = colorful,
+                    onCheckedChange = {
+                        colorful = it
+                        item.colorful = it
+                    }
+                )
+            }
+        )
+        if (!colorful) {
+            Divider()
+            Item(
+                title = {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.time_color),
+                            kind = CouiTextKind.ItemTitle,
+                            color = colors.title
+                        )
+                        if (!colorValid) {
+                            Text(
+                                text = "颜色格式无效",
+                                kind = CouiTextKind.ItemSummary,
+                                color = CouiErrorColor
+                            )
+                        }
+                    }
+                },
+                summary = {
+                    Text(
+                        text = stringResource(R.string.time_color_hint),
+                        kind = CouiTextKind.ItemSummary,
+                        color = colors.summary
+                    )
+                },
+                trailing = {
+                    TextField(
+                        value = colorHex,
+                        onValueChange = { newValue ->
+                            colorHex = newValue
+                            val parsed = newValue.isBlank() || runCatching {
+                                android.graphics.Color.parseColor(newValue)
+                            }.isSuccess
+                            colorValid = parsed
+                            if (parsed) item.colorHex = newValue.trim()
+                        },
+                        modifier = Modifier.width(136.dp),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+                        textStyle = TextStyle(
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 14.sp
+                        ),
+                        placeholder = "#RRGGBB"
+                    )
+                }
+            )
+        }
     }
 }
 
