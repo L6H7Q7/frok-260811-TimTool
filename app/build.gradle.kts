@@ -21,7 +21,7 @@ extensions.configure<ApplicationExtension> {
         applicationId = BuildVersionConfig.applicationId
         minSdk = BuildVersionConfig.minSdk
         targetSdk = BuildVersionConfig.targetSdk
-        versionCode = 33
+        versionCode = 34
         versionName = "3.4"
 
         buildConfigField("long", "BUILD_TIME", System.currentTimeMillis().toString())
