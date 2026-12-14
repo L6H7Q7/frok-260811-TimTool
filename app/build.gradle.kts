@@ -27,11 +27,14 @@ extensions.configure<ApplicationExtension> {
         buildConfigField("long", "BUILD_TIME", System.currentTimeMillis().toString())
 
         signingConfigs {
-            // 需要在buildTypes主动引用 暂时不需要
             create("release") {
-                enableV1Signing = true
-                enableV2Signing = true
-                enableV3Signing = true
+                val keystorePath = System.getenv("KEYSTORE_PATH")
+                if (keystorePath != null) {
+                    storeFile = file(keystorePath)
+                    storePassword = System.getenv("KEYSTORE_PASSWORD")
+                    keyAlias = System.getenv("KEY_ALIAS")
+                    keyPassword = System.getenv("KEY_PASSWORD")
+                }
             }
         }
 
@@ -48,7 +51,9 @@ extensions.configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            if (System.getenv("KEYSTORE_PATH") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
