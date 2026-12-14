@@ -1,13 +1,14 @@
 [versions]
 agp = "9.5.1"
-kotlin = "2.4.21"
-ksp = "2.3.12"
+kotlin = "2.5.0"
+ksp = "2.3.15"
 protobuf = "0.10.1"
 lifecycle = "2.11.0"
 activityCompose = "1.13.0"
-composeBom = "2026.09.00"
+composeBom = "2026.12.00"
 coui = "17.0.0"
 savedstate = "1.5.0"
+miuix = "0.9.5-rc06"
 
 
 [libraries]
@@ -30,8 +31,8 @@ androidx-compose-material-icons-extended = { module = "androidx.compose.material
 
 coui = { module = "io.github.itoseo:coui", version.ref = "coui" }
 
-miuix-android = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version = "0.9.5-rc03" }
-miuix-preference-android = { module = "top.yukonga.miuix.kmp:miuix-preference-android", version = "0.9.5-rc03" }
+miuix-android = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version.ref = "miuix" }
+miuix-preference-android = { module = "top.yukonga.miuix.kmp:miuix-preference-android", version.ref = "miuix" }
 
 fastjson2 = { module = "com.alibaba.fastjson2:fastjson2", version = "2.0.60" }
 fastjson2-kotlin = { module = "com.alibaba.fastjson2:fastjson2-kotlin", version = "2.0.60" }
