@@ -16,6 +16,8 @@ class SettingUIItemManger {
             //解析路径和内容
             val path = item.path
             val names = path.split("/")
+            // 不是三段式路径的功能不进入设置页，避免越界崩溃
+            if (names.size < 3) return@forEach
             val parentTitle = names[0]
             val categoryTitle = names[1]
             val name = names[2]

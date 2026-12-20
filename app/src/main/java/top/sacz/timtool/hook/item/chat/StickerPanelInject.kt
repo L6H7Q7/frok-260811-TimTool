@@ -7,7 +7,7 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
 import androidx.core.content.res.ResourcesCompat
-import de.robv.android.xposed.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
 import top.sacz.timtool.R
 import top.sacz.timtool.hook.HookEnv
 import top.sacz.timtool.hook.base.BaseSwitchFunctionHookItem

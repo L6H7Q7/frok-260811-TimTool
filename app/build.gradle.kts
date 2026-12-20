@@ -1,32 +1,40 @@
+import com.android.build.api.dsl.ApplicationExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import top.sacz.buildplugin.BuildVersionConfig
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.compose)
 }
 
-android {
+extensions.configure<ApplicationExtension> {
     namespace = BuildVersionConfig.applicationId
-    compileSdk = BuildVersionConfig.compileSdk
+    compileSdk {
+        version = release(BuildVersionConfig.compileSdk) {
+            minorApiLevel = BuildVersionConfig.compileSdkMinor
+        }
+    }
 
     defaultConfig {
         applicationId = BuildVersionConfig.applicationId
         minSdk = BuildVersionConfig.minSdk
         targetSdk = BuildVersionConfig.targetSdk
-        versionCode = 42
-        versionName = "3.3-custom-v3.8"
+        versionCode = 43
+        versionName = "3.4-custom-v3.9"
 
         buildConfigField("long", "BUILD_TIME", System.currentTimeMillis().toString())
 
         signingConfigs {
-            // 需要在buildTypes主动引用 暂时不需要
             create("release") {
-                enableV1Signing = true
-                enableV2Signing = true
-                enableV3Signing = true
+                val keystorePath = System.getenv("KEYSTORE_PATH")
+                if (keystorePath != null) {
+                    storeFile = file(keystorePath)
+                    storePassword = System.getenv("KEYSTORE_PASSWORD")
+                    keyAlias = System.getenv("KEY_ALIAS")
+                    keyPassword = System.getenv("KEY_PASSWORD")
+                }
             }
         }
 
@@ -43,7 +51,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            if (System.getenv("KEYSTORE_PATH") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -61,16 +71,20 @@ android {
         sourceCompatibility = BuildVersionConfig.javaVersion
         targetCompatibility = BuildVersionConfig.javaVersion
     }
-    kotlin {
-        jvmToolchain(BuildVersionConfig.kotlin.toInt())
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
 androidComponents {
     onVariants { variant ->
-        variant.outputs.forEach {
-            val output = it as? com.android.build.api.variant.impl.VariantOutputImpl ?: return@forEach
-            output.outputFileName.set("Tim小助手_${output.versionName.get()}-${variant.buildType}.apk")
+        variant.outputs.forEach { output ->
+            output.outputFileName.set(
+                output.versionName.map { "Tim小助手_$it-${variant.buildType}.apk" }
+            )
         }
     }
 }
@@ -83,6 +97,9 @@ dependencies {
     // Compose
     implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.runtime.core)
+    implementation(libs.androidx.lifecycle.viewmodel.core)
+    implementation(libs.androidx.savedstate)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
@@ -91,9 +108,10 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
+    // COUI
+    implementation(libs.coui)
     // MiuiX
     implementation(libs.miuix.android)
-    implementation(libs.miuix.icons.android)
     implementation(libs.miuix.preference.android)
 
     // FastJson
@@ -132,6 +150,6 @@ dependencies {
     // 注解处理器
     ksp(project(":annotation-scanner"))
 
-    // Xposed Api
-    compileOnly(libs.xposed.api)
+    // Xposed 兼容层（legacy / libxposed API 101）
+    implementation(project(":libs:xposed-compatible"))
 }

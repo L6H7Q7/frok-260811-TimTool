@@ -1,6 +1,6 @@
-# TimTool 3.3 custom v3.8
+# TimTool 3.4 custom v3.9
 
-This fork is based on TimTool 3.3 and adds a card-to-app action inspired by
+This fork is based on TimTool 3.4 and adds a card-to-app action inspired by
 [QAuxiliary](https://github.com/cinit/QAuxiliary). It is a custom build, not an
 official TimTool release.
 
@@ -38,8 +38,11 @@ official TimTool release.
   remains controlled by its existing TimTool switch.
 - Reuses method lookup results for the same TIM version across module updates,
   and prevents repeated scans when an Activity resumes during lookup.
-- Displays module version `3.3-custom-v3.8` (`versionCode` 42).
+- Merges upstream TimTool 3.4: refactored settings page with legacy/new UI switch,
+  libxposed API 100/101 compatibility via the bundled xposed-compatible loader,
+  **屏蔽@全体成员通知**, and custom message-time color.
+- Displays module version `3.4-custom-v3.9` (`versionCode` 43).
 
-Build the module with `gradlew :app:assembleDebug` using the Android SDK required
+Build the module with `gradlew :app:assembleRelease` using the Android SDK required
 by this project. The TIM 4.1.0 APK with an embedded module is distributed
 separately; it is not committed to this source repository.

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import de.robv.android.xposed.XposedBridge;
+import top.sacz.compatible.loader.xpcompat.XposedBridge;
 import top.sacz.timtool.BuildConfig;
 import top.sacz.timtool.hook.base.BaseHookItem;
 import top.sacz.timtool.hook.util.LogUtils;

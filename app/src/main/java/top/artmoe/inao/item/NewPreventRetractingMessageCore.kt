@@ -9,7 +9,7 @@
  */
 package top.artmoe.inao.item
 
-import de.robv.android.xposed.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

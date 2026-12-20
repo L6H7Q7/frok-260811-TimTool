@@ -2,8 +2,8 @@ package top.sacz.timtool.hook.item.chat.test;
 
 import androidx.annotation.NonNull;
 
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XposedHelpers;
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook;
+import top.sacz.compatible.loader.xpcompat.XposedHelpers;
 import top.sacz.timtool.hook.base.BaseSwitchFunctionHookItem;
 import top.sacz.timtool.hook.util.LogUtils;
 import top.sacz.timtool.hook.util.OutputHookStack;

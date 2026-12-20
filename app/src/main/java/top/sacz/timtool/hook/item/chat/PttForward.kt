@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.kongzue.dialogx.dialogs.MessageDialog
-import de.robv.android.xposed.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
 import top.sacz.timtool.R
 import top.sacz.timtool.hook.base.BaseSwitchFunctionHookItem
 import top.sacz.timtool.hook.core.annotation.HookItem

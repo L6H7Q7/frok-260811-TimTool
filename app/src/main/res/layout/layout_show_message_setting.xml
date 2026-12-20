@@ -38,4 +38,29 @@
         android:inputType="number"
         tools:ignore="LabelFor" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/time_colorful"
+        android:textSize="20sp" />
+
+    <Switch
+        android:id="@+id/switch_time_colorful"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/time_color"
+        android:textSize="20sp" />
+
+    <EditText
+        android:id="@+id/edit_time_color"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/time_color_hint"
+        android:inputType="text"
+        tools:ignore="LabelFor" />
+
 </LinearLayout>

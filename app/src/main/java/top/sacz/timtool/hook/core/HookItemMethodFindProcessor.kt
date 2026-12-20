@@ -1,9 +1,9 @@
 package top.sacz.timtool.hook.core
 
 import android.app.Activity
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedBridge
-import de.robv.android.xposed.XposedHelpers
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XposedBridge
+import top.sacz.compatible.loader.xpcompat.XposedHelpers
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope

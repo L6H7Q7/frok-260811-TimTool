@@ -70,3 +70,8 @@
 #bytebuddy
 -dontwarn com.sun.**
 -dontwarn edu.umd.**
+
+# COUI 全屏设置页：ComposeView 的 owner 通过反射按类名设置
+-keep class androidx.lifecycle.ViewTreeLifecycleOwner { *; }
+-keep class androidx.lifecycle.ViewTreeViewModelStoreOwner { *; }
+-keep class androidx.savedstate.ViewTreeSavedStateRegistryOwner { *; }

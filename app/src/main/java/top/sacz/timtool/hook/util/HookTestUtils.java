@@ -2,8 +2,8 @@ package top.sacz.timtool.hook.util;
 
 import android.widget.TextView;
 
-import de.robv.android.xposed.XC_MethodHook;
-import de.robv.android.xposed.XposedBridge;
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook;
+import top.sacz.compatible.loader.xpcompat.XposedBridge;
 
 public class HookTestUtils {
     public static void hookTextView(CharSequence str) {

@@ -1,6 +1,16 @@
 <resources>
     <string name="module_name">Tim小助手</string>
+    <string name="xposed_description">Tim模块 开源免费仅供学习 请勿进行商业行为</string>
 
+
+    <string name="settings_search_hint">搜索功能</string>
+    <string name="settings_search_empty">没有找到相关功能</string>
+    <string name="settings_search_results">搜索结果</string>
+    <string name="settings_search_clear">清空搜索</string>
+    <string name="settings_ui_new">使用新版设置界面</string>
+    <string name="settings_ui_new_note">关闭后重新打开设置会回到旧版界面</string>
+    <string name="settings_ui_new_enabled">已开启新版界面，重新打开设置生效</string>
+    <string name="settings_ui_new_disabled">已切回旧版界面，重新打开设置生效</string>
 
     <string name="message_bubbles_rounded_title">修改消息气泡圆角度</string>
     <string name="message_bubbles_rounded_text">许你一个美好的明天，愿世间的每一个角落都洒满璀璨的星光</string>
@@ -10,6 +20,9 @@
 
     <string name="time_format">时间格式</string>
     <string name="time_size">大小(dp)</string>
+    <string name="time_colorful">炫彩效果</string>
+    <string name="time_color">自定义颜色</string>
+    <string name="time_color_hint">留空跟随默认，例如 #FF4081</string>
 
 
     <string name="me_daytime_bubble">自己-常规模式</string>

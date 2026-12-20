@@ -2,12 +2,12 @@ package top.sacz.timtool.hook.common;
 
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.pm.ApplicationInfo;
 import android.util.Log;
 
 import java.lang.reflect.Method;
 
-import de.robv.android.xposed.XposedBridge;
-import de.robv.android.xposed.callbacks.XC_LoadPackage;
+import top.sacz.compatible.loader.xpcompat.XposedBridge;
 
 /**
  * 常用方法
@@ -17,10 +17,10 @@ public class CommonMethod {
     /**
      * 查找context create的方法 通用方法 可以过掉大多数加固
      */
-    public static Method getContextCreateMethod(XC_LoadPackage.LoadPackageParam loadParam) {
+    public static Method getContextCreateMethod(ClassLoader classLoader, ApplicationInfo appInfo) {
         try {
-            if (loadParam.appInfo.name != null) {
-                Class<?> clz = loadParam.classLoader.loadClass(loadParam.appInfo.name);
+            if (appInfo != null && appInfo.name != null) {
+                Class<?> clz = classLoader.loadClass(appInfo.name);
                 try {
                     return clz.getDeclaredMethod("attachBaseContext", Context.class);
                 } catch (Throwable i) {

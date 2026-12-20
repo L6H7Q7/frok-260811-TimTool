@@ -1,19 +1,25 @@
 [versions]
-agp = "8.13.2"
-kotlin = "2.3.20"
-ksp = "2.3.6"
-protobuf = "0.9.6"
-lifecycle = "2.10.0"
+agp = "9.5.1"
+kotlin = "2.5.0"
+ksp = "2.3.15"
+protobuf = "0.10.1"
+lifecycle = "2.11.0"
 activityCompose = "1.13.0"
-composeBom = "2026.03.01"
+composeBom = "2026.12.00"
+coui = "17.0.0"
+savedstate = "1.5.0"
+miuix = "0.9.5-rc06"
 
 
 [libraries]
-material = { group = "com.google.android.material", name = "material", version = "1.13.0" }
-androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version = "1.7.1" }
+material = { group = "com.google.android.material", name = "material", version = "1.14.0" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version = "1.8.0" }
 
 androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-core = { group = "androidx.lifecycle", name = "lifecycle-runtime", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-core = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
+androidx-savedstate = { group = "androidx.savedstate", name = "savedstate", version.ref = "savedstate" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
@@ -23,39 +29,38 @@ androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 
-miuix-android = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version = "0.9.3" }
-miuix-icons-android = { module = "top.yukonga.miuix.kmp:miuix-icons-android", version = "0.9.3" }
-miuix-preference-android = { module = "top.yukonga.miuix.kmp:miuix-preference-android", version = "0.9.3" }
+coui = { module = "io.github.itoseo:coui", version.ref = "coui" }
+
+miuix-android = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version.ref = "miuix" }
+miuix-preference-android = { module = "top.yukonga.miuix.kmp:miuix-preference-android", version.ref = "miuix" }
 
 fastjson2 = { module = "com.alibaba.fastjson2:fastjson2", version = "2.0.60" }
 fastjson2-kotlin = { module = "com.alibaba.fastjson2:fastjson2-kotlin", version = "2.0.60" }
 
-glide = { module = "com.github.bumptech.glide:glide", version = "5.0.5" }
+glide = { module = "com.github.bumptech.glide:glide", version = "5.0.10" }
 fastkv = { group = 'io.github.billywei01', name = 'fastkv', version = "3.0.1" }
-byte-buddy-android = { module = "net.bytebuddy:byte-buddy-android", version = "1.18.8" }
+byte-buddy-android = { module = "net.bytebuddy:byte-buddy-android", version = "1.18.17" }
 
-okhttp3 = { group = "com.squareup.okhttp3", name = "okhttp", version = "5.3.2" }
+okhttp3 = { group = "com.squareup.okhttp3", name = "okhttp", version = "5.5.1" }
 retrofit2 = { group = "com.squareup.retrofit2", name = "retrofit", version = "3.0.0" }
 retrofit2-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version = "3.0.0" }
 
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 
-base-recyclerview-helper = { module = "io.github.cymchad:BaseRecyclerViewAdapterHelper4", version = "4.3.4" }
+base-recyclerview-helper = { module = "io.github.cymchad:BaseRecyclerViewAdapterHelper4", version = "4.4.2" }
 
-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.11.0" }
-kotlinx-serialization-protobuf = { module = "org.jetbrains.kotlinx:kotlinx-serialization-protobuf", version = "1.11.0" }
-protobuf-java = { module = "com.google.protobuf:protobuf-java", version = "4.34.1" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0" }
+kotlinx-serialization-protobuf = { module = "org.jetbrains.kotlinx:kotlinx-serialization-protobuf", version = "1.13.0" }
+protobuf-java = { module = "com.google.protobuf:protobuf-java", version = "4.36.2" }
 
-xphelper = { module = "com.github.suzhelan:XpHelper", version = "3.4" }
+xphelper = { module = "com.github.suzhelan:XpHelper", version = "4.0" }
 
 suzhelan-dialogx = { module = "com.github.suzhelan.DialogX:DialogX", version = "0.0.50" }
 suzhelan-dialogx-materialstyle = { module = "com.github.suzhelan.DialogX:DialogXMaterialYou", version = "0.0.50" }
 
 ksp-symbol-processing = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
-kotlinpoet-ksp = { module = "com.squareup:kotlinpoet-ksp", version = "2.3.0" }
-
-xposed-api = { module = "de.robv.android.xposed:api", version = "82" }
+kotlinpoet-ksp = { module = "com.squareup:kotlinpoet-ksp", version = "2.4.0" }
 
 android-tools = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -64,7 +69,6 @@ kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 protobuf = { id = "com.google.protobuf", version.ref = "protobuf" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

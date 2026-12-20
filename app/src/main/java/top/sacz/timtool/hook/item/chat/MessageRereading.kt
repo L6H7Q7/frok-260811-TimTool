@@ -11,8 +11,8 @@ import android.widget.ImageView
 import androidx.core.content.res.ResourcesCompat
 import com.kongzue.dialogx.dialogs.MessageDialog
 import com.kongzue.dialogx.interfaces.OnBindView
-import de.robv.android.xposed.XC_MethodReplacement
-import de.robv.android.xposed.XposedBridge
+import top.sacz.compatible.loader.xpcompat.XC_MethodReplacement
+import top.sacz.compatible.loader.xpcompat.XposedBridge
 import top.sacz.timtool.R
 import top.sacz.timtool.hook.HookEnv
 import top.sacz.timtool.hook.base.BaseSwitchFunctionHookItem

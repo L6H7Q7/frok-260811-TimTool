@@ -1,15 +1,19 @@
 package top.sacz.timtool.ui.dialog
 
 import android.annotation.SuppressLint
+import android.os.Build
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.Switch
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.kongzue.dialogx.dialogs.MessageDialog
 import com.kongzue.dialogx.interfaces.OnBindView
 import com.kongzue.dialogx.util.FixContextUtil
 import top.sacz.timtool.R
+import top.sacz.timtool.hook.util.ToastTool
+import top.sacz.timtool.ui.SettingsUiConfig
 import top.sacz.timtool.ui.adapter.CategoryAdapter
 import top.sacz.timtool.ui.adapter.SettingUIItemManger
 import top.sacz.timtool.ui.bean.Category
@@ -46,6 +50,23 @@ class SettingDialog {
     @SuppressLint("InflateParams")
     private fun onBindView() {
         val context = rootView.context
+        val newUiLayout = rootView.findViewById<View>(R.id.layout_new_settings_ui)
+        val switchNewUi = rootView.findViewById<Switch>(R.id.switch_new_settings_ui)
+        if (Build.VERSION.SDK_INT >= 31) {
+            newUiLayout.visibility = View.VISIBLE
+            switchNewUi.isChecked = SettingsUiConfig.isNewUiEnabled()
+            switchNewUi.setOnCheckedChangeListener { _, checked ->
+                runCatching { SettingsUiConfig.setNewUiEnabled(checked) }
+                ToastTool.show(
+                    context.getString(
+                        if (checked) R.string.settings_ui_new_enabled
+                        else R.string.settings_ui_new_disabled
+                    )
+                )
+            }
+        } else {
+            newUiLayout.visibility = View.GONE
+        }
         //提交初始的分类
         val boxView = rootView.findViewById<FrameLayout>(R.id.box_list)
         val categoryRv = FixContextUtil.getFixInflater(context)

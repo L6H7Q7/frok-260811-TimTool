@@ -1,6 +1,6 @@
 package top.sacz.timtool.hook.item.api
 
-import de.robv.android.xposed.XC_MethodHook
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook
 import top.sacz.timtool.hook.base.ApiHookItem
 import top.sacz.timtool.hook.base.BaseSwitchFunctionHookItem
 import top.sacz.timtool.hook.core.annotation.HookItem

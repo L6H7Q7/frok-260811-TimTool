@@ -2,7 +2,7 @@ package top.sacz.timtool.hook.base;
 
 import android.view.View;
 
-import de.robv.android.xposed.XC_MethodHook;
+import top.sacz.compatible.loader.xpcompat.XC_MethodHook;
 
 public abstract class BaseSwitchFunctionHookItem extends BaseHookItem {
 
