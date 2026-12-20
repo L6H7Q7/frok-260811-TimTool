@@ -41,7 +41,10 @@ official TimTool release.
 - Merges upstream TimTool 3.4: refactored settings page with legacy/new UI switch,
   libxposed API 100/101 compatibility via the bundled xposed-compatible loader,
   **屏蔽@全体成员通知**, and custom message-time color.
-- Displays module version `3.4-custom-v3.9` (`versionCode` 43).
+- Adds an optional **辅助功能/实验性/调试日志** switch (off by default). When enabled
+  and restarted, debug events and uncaught crash stacks are written to the public
+  Download folder (`qq_debug_started.txt`, `qq_crash_*.txt`).
+- Displays module version `3.4-custom-v3.10` (`versionCode` 44).
 
 Build the module with `gradlew :app:assembleRelease` using the Android SDK required
 by this project. The TIM 4.1.0 APK with an embedded module is distributed

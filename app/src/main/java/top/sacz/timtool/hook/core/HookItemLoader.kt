@@ -15,11 +15,12 @@ class HookItemLoader {
         val visibleItems = HookItemFactory.getAllSwitchFunctionItemList()
             .filter { it.path.startsWith("辅助功能/") }
         val forcePadPath = "辅助功能/实验性/强制平板模式"
+        val debugLogPath = "辅助功能/实验性/调试日志"
         val forcePadMigrationKey = "force_pad_default_off_v1"
 
-        // v3 首次运行时统一开启所有界面功能，但“强制平板模式”默认关闭。
+        // v3 首次运行时统一开启所有界面功能，但“强制平板模式”和“调试日志”默认关闭。
         if (!store.getBoolean("all_visible_enabled_v3", false)) {
-            visibleItems.forEach { it.isEnabled = it.path != forcePadPath }
+            visibleItems.forEach { it.isEnabled = it.path != forcePadPath && it.path != debugLogPath }
             saveConfig()
             store.put("all_visible_enabled_v3", true)
             store.put(forcePadMigrationKey, true)
@@ -35,6 +36,8 @@ class HookItemLoader {
                 } else {
                     false
                 }
+            } else if (item.path == debugLogPath) {
+                config[item.path] ?: false
             } else {
                 config[item.path] ?: true
             }
