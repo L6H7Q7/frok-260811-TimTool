@@ -16,8 +16,10 @@ official TimTool release.
   are preserved. Installed apps must also accept the link in their manifest.
 - Removes the **季节专属/雪花飘落** feature and its animation assets.
 - On the first run of this custom v3, enables every feature shown in TimTool's
-  settings, including the experimental category. Later manual switch choices
-  are retained. **强制平板模式** may require signing in again.
+  settings, including the experimental category, except **强制平板模式**, which
+  is kept off by default (it may cause extra login/layout issues). Existing
+  installs that were auto-enabled are migrated to off once on upgrade. Later
+  manual switch choices are retained. **强制平板模式** may require signing in again.
 - Removes module update checks, update dialogs, and the online update log entry.
   This custom version has no donation entry or donation calls.
 - Removes the GitHub title, version text, and Telegram icon from the TIM settings

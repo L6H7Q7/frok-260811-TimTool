@@ -14,18 +14,34 @@ class HookItemLoader {
         val store = ConfigUtils("item_config")
         val visibleItems = HookItemFactory.getAllSwitchFunctionItemList()
             .filter { it.path.startsWith("辅助功能/") }
+        val forcePadPath = "辅助功能/实验性/强制平板模式"
+        val forcePadMigrationKey = "force_pad_default_off_v1"
 
-        // v3 首次运行时统一开启所有界面功能；之后尊重用户手动设置。
+        // v3 首次运行时统一开启所有界面功能，但“强制平板模式”默认关闭。
         if (!store.getBoolean("all_visible_enabled_v3", false)) {
-            visibleItems.forEach { it.isEnabled = true }
+            visibleItems.forEach { it.isEnabled = it.path != forcePadPath }
             saveConfig()
             store.put("all_visible_enabled_v3", true)
+            store.put(forcePadMigrationKey, true)
             return
         }
 
         val config = store.getObject<Map<String, Boolean>>("item_config").orEmpty()
         visibleItems.forEach { item ->
-            item.isEnabled = config[item.path] ?: true
+            item.isEnabled = if (item.path == forcePadPath) {
+                // 一次性迁移：旧版首次运行会把强制平板模式自动打开，统一改为默认关闭。
+                if (store.getBoolean(forcePadMigrationKey, false)) {
+                    config[item.path] ?: false
+                } else {
+                    false
+                }
+            } else {
+                config[item.path] ?: true
+            }
+        }
+        if (!store.getBoolean(forcePadMigrationKey, false)) {
+            store.put(forcePadMigrationKey, true)
+            saveConfig()
         }
     }
 
